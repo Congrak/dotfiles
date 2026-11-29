@@ -17,7 +17,7 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
 --  Apps most used by Congrak
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("antigravity-ide"))
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("firefox"))
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("applemusic"))
 hl.bind("Print", hl.dsp.exec_cmd("flameshot gui -p ~/Pictures/Screenshots/"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("pgrep -x wf-recorder && pkill -INT -x wf-recorder || wf-recorder -f \"$HOME/Videos/Screen Recorders/screenrecorder-$(date +%Y%m%d-%H%M%S).mp4\""))

@@ -1,8 +1,8 @@
--- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
--- RACZ - Hypr Autostart .lua 	                         --
--- Created by Congrak   				 --
--- Github: https://github.com/Congrak 			 --
--- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+-- RACZ - Hypr Autostart .lua 		  -- 
+-- Created by Congrak 			  -- 
+-- Github: https://github.com/Congrak 	  -- 
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:

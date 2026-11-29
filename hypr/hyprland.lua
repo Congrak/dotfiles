@@ -4,6 +4,44 @@
 -- Github: https://github.com/Congrak 			 --
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 
+-- ===== Tapa cerrada = solo monitor externo =====
+local internal = "eDP-2"
+
+local function lid_closed()
+  local p = io.popen("cat /proc/acpi/button/lid/*/state 2>/dev/null")
+  local s = p and p:read("*a") or ""
+  if p then p:close() end
+  return s:find("closed") ~= nil
+end
+
+local function external_connected()
+  local p = io.popen("grep -l '^connected' /sys/class/drm/*/status 2>/dev/null | grep -v eDP")
+  local s = p and p:read("*a") or ""
+  if p then p:close() end
+  return s ~= ""
+end
+
+local function laptop_off()
+  if external_connected() then
+    hl.monitor({ output = internal, disabled = true })
+  end
+end
+
+local function laptop_on()
+  hl.monitor({ output = internal, mode = "preferred",
+               position = "auto", scale = "1.33" })
+end
+
+-- Al arrancar o recargar
+if lid_closed() then laptop_off() end
+hl.on("config.reloaded", function()
+  if lid_closed() then laptop_off() end
+end)
+
+-- Al cerrar / abrir la tapa
+hl.bind("switch:on:Lid Switch", laptop_off, { locked = true })
+hl.bind("switch:off:Lid Switch", laptop_on, { locked = true })
+
 ------------------
 ---- MONITORS ----
 ------------------
@@ -23,6 +61,7 @@ hl.monitor({
 require("lua/animations")
 require("lua/keybindings")
 require("lua/autostart")
+require("lua/windowrules")
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -226,54 +265,4 @@ hl.device({
 })
 
 
---------------------------------
----- WINDOWS AND WORKSPACES ----
---------------------------------
 
--- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
--- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
-
--- Example window rules that are useful
-
-local suppressMaximizeRule = hl.window_rule({
-    -- Ignore maximize requests from all apps. You'll probably like this.
-    name  = "suppress-maximize-events",
-    match = { class = ".*" },
-
-    suppress_event = "maximize",
-})
--- suppressMaximizeRule:set_enabled(false)
-
-hl.window_rule({
-    -- Fix some dragging issues with XWayland
-    name  = "fix-xwayland-drags",
-    match = {
-        class      = "^$",
-        title      = "^$",
-        xwayland   = true,
-        float      = true,
-        fullscreen = false,
-        pin        = false,
-    },
-
-    no_focus = true,
-})
-
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
-
--- Hyprland-run windowrule
-hl.window_rule({
-    name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
-
-    move  = "20 monitor_h-120",
-    float = true,
-})
-
--- Kitty windowrule
